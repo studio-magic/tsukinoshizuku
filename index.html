@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ツキノシズク｜遠隔ヒーリング｜離れていても、想いは届く。</title>
+<meta name="description" content="ペットと飼い主さんのための遠隔ヒーリング「ツキノシズク」。自宅にいながら、あなたと大切な家族へやさしくエネルギーを届けます。">
+
+<!-- OGP（SNSシェア用） -->
+<meta property="og:title" content="ツキノシズク｜遠隔ヒーリング">
+<meta property="og:description" content="離れていても、想いは届く。ペットと飼い主さんへの遠隔ヒーリング。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="1.png">
+
+<style>
+  :root{
+    --max-width: 480px;        /* スマホ基準の最大幅 */
+    --bg: #0a0e2a;             /* 夜空のベースカラー */
+    --accent: #f3d27a;         /* 月のゴールド */
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    background: var(--bg);
+    font-family: "Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,Meiryo,sans-serif;
+    color:#fff;
+    overflow-x:hidden;
+  }
+
+  /* ===== LP本体（画像を縦に積む） ===== */
+  .lp{
+    max-width: var(--max-width);
+    margin: 0 auto;
+    position: relative;
+    background: var(--bg);
+    box-shadow: 0 0 60px rgba(0,0,0,.5);
+  }
+
+  /* 画像セクション。隙間なくぴったり並べる */
+  .lp img.section{
+    display:block;
+    width:100%;
+    height:auto;
+    vertical-align:bottom;
+  }
+
+  /* 画像と画像をつなぐグラデーションの帯。
+     上端＝前の画像の下端の色／下端＝次の画像の上端の色 にぴったり合わせることで
+     境界線を消す。色差の大きいところは自然なグラデーションの“間”になる。
+     上下に1pxずつ食い込ませてサブピクセルの隙間も防ぐ */
+  .seam{
+    display:block;
+    width:100%;
+    margin:-1px 0;
+    position:relative;
+    z-index:1;
+  }
+
+  /* 申し込みリンク（画像をタップ可能に） */
+  .cta-link{
+    display:block;
+    position:relative;
+    text-decoration:none;
+    transition: opacity .2s ease;
+  }
+  .cta-link:active{ opacity:.85; }
+
+  /* ===== 流れ星アニメーション ===== */
+  /* LP全体に重なる透明レイヤー。タップの邪魔をしない */
+  .shooting-layer{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:5;
+  }
+
+  .shooting-star{
+    position:absolute;
+    width:140px;
+    height:2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.9) 60%, #fff 100%);
+    border-radius:2px;
+    /* 先端の光 */
+    filter: drop-shadow(0 0 6px rgba(255,255,255,.9));
+    opacity:0;
+    /* 右下方向へ斜めに流れる */
+    transform: rotate(35deg);
+    will-change: transform, opacity;
+  }
+  .shooting-star::after{
+    content:"";
+    position:absolute;
+    right:-3px; top:-2px;
+    width:6px; height:6px;
+    background:#fff;
+    border-radius:50%;
+    box-shadow:0 0 8px 3px rgba(255,255,255,.8);
+  }
+
+  @keyframes shoot{
+    0%   { opacity:0; transform: translate(0,0) rotate(35deg); }
+    10%  { opacity:1; }
+    100% { opacity:0; transform: translate(320px, 224px) rotate(35deg); }
+  }
+
+  /* 動きを抑える設定の人には流れ星を出さない */
+  @media (prefers-reduced-motion: reduce){
+    .shooting-star{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+  <main class="lp">
+
+    <!-- 1. ヒーロー（申し込みCTA付き） -->
+    <a class="cta-link" href="https://tsukinoshizuku-h.studio.site/contact" target="_blank" rel="noopener" id="hero-cta" aria-label="遠隔ヒーリングを申し込む">
+      <img class="section" src="1.png" alt="ツキノシズク｜離れていても、想いは届く。ペットと飼い主さんへの遠隔ヒーリング 3,000円〜" loading="eager">
+    </a>
+    <!-- 繋ぎ目 1→2 -->
+    <div class="seam" style="height:28px;background:linear-gradient(to bottom,rgb(5,7,10),rgb(1,19,45));"></div>
+
+    <!-- 2. こんなお悩みありませんか？ -->
+    <img class="section" src="2.png" alt="こんなお悩みありませんか？ ペットがなんとなく元気がない／病院では異常がないと言われた など" loading="lazy">
+    <!-- 繋ぎ目 2→3（夜空→夜明けのように） -->
+    <div class="seam" style="height:84px;background:linear-gradient(to bottom,rgb(5,26,56),rgb(239,227,231));"></div>
+
+    <!-- 3. ペットと飼い主さんはつながっています -->
+    <img class="section" src="3.png" alt="ペットと飼い主さんは心もエネルギーもつながっています" loading="lazy">
+    <!-- 繋ぎ目 3→4（夕暮れのように） -->
+    <div class="seam" style="height:84px;background:linear-gradient(to bottom,rgb(243,231,230),rgb(6,19,58));"></div>
+
+    <!-- 4. 遠隔ヒーリングとは？ -->
+    <img class="section" src="4.png" alt="遠隔ヒーリングとは？ 離れた場所からエネルギーワークを行う方法です" loading="lazy">
+    <!-- 繋ぎ目 4→5 -->
+    <div class="seam" style="height:16px;background:linear-gradient(to bottom,rgb(18,25,57),rgb(2,14,49));"></div>
+
+    <!-- 5. ツキノシズクのヒーリング -->
+    <img class="section" src="5.png" alt="ツキノシズクのヒーリングの特徴。自宅で受けられるから安心 など" loading="lazy">
+    <!-- 繋ぎ目 5→6 -->
+    <div class="seam" style="height:52px;background:linear-gradient(to bottom,rgb(12,22,64),rgb(103,93,144));"></div>
+
+    <!-- 6. ご利用の流れ -->
+    <img class="section" src="6.png" alt="ご利用の流れ。お申し込み→日程調整→事前ヒアリング→遠隔ヒーリング→ご報告・アフターフォロー" loading="lazy">
+    <!-- 繋ぎ目 6→7 -->
+    <div class="seam" style="height:76px;background:linear-gradient(to bottom,rgb(197,187,209),rgb(42,43,92));"></div>
+
+    <!-- 7. 料金 -->
+    <img class="section" src="7.png" alt="料金。遠隔ヒーリング 3,000円〜 内容に応じてご相談いただけます" loading="lazy">
+    <!-- 繋ぎ目 7→8 -->
+    <div class="seam" style="height:76px;background:linear-gradient(to bottom,rgb(211,199,219),rgb(47,50,104));"></div>
+
+    <!-- 8. よくある質問 -->
+    <img class="section" src="8.png" alt="よくある質問" loading="lazy">
+    <!-- 繋ぎ目 8→9 -->
+    <div class="seam" style="height:56px;background:linear-gradient(to bottom,rgb(117,112,151),rgb(3,22,59));"></div>
+
+    <!-- 9. 最後のご案内（申し込みCTA付き） -->
+    <a class="cta-link" href="https://tsukinoshizuku-h.studio.site/contact" target="_blank" rel="noopener" id="contact" aria-label="遠隔ヒーリングを申し込む">
+      <img class="section" src="9.png" alt="最後のご案内。遠隔ヒーリングを申し込む" loading="lazy">
+    </a>
+
+    <!-- 流れ星レイヤー（JSで星を生成） -->
+    <div class="shooting-layer" id="shootingLayer" aria-hidden="true"></div>
+
+  </main>
+
+<script>
+  /* ===== 流れ星を時々降らせる ===== */
+  (function(){
+    // 動きを抑える設定なら何もしない
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const layer = document.getElementById('shootingLayer');
+
+    function dropStar(){
+      const star = document.createElement('div');
+      star.className = 'shooting-star';
+
+      // 上半分のランダムな位置から開始（左寄り）
+      const startLeft = Math.random() * 70;          // 0〜70%
+      const startTop  = Math.random() * 60;          // 0〜60%
+      const duration  = 1.1 + Math.random() * 0.9;   // 1.1〜2.0秒
+      const scale     = 0.6 + Math.random() * 0.7;   // 大きさのばらつき
+
+      star.style.left = startLeft + '%';
+      star.style.top  = startTop + '%';
+      star.style.transform = 'rotate(35deg) scale(' + scale + ')';
+      star.style.animation = 'shoot ' + duration + 's ease-in forwards';
+
+      layer.appendChild(star);
+
+      // アニメーション終了後に削除
+      star.addEventListener('animationend', () => star.remove());
+    }
+
+    // 2.5〜6秒のランダム間隔で流れ星を降らせる
+    function loop(){
+      dropStar();
+      // たまに2連続で流れる
+      if (Math.random() < 0.25){
+        setTimeout(dropStar, 250);
+      }
+      const next = 2500 + Math.random() * 3500;
+      setTimeout(loop, next);
+    }
+
+    // 最初の1つは少し遅らせて開始
+    setTimeout(loop, 1200);
+  })();
+</script>
+
+</body>
+</html>
